@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' 'unsafe-eval' file:; img-src 'self' data: file:;">
+  <title>Quick Frame Export</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-view="main">
+  <main class="panel">
+    <section class="view view--main">
+      <button id="export-btn" class="primary">
+        <span class="label">Export Current Frame</span>
+        <span class="hint">→ Clipboard</span>
+      </button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="view view--settings">
+      <header class="view-header">
+        <button class="icon-btn" id="back-btn" aria-label="Back">←</button>
+        <h2>Settings</h2>
+      </header>
+
+      <div class="field">
+        <span class="field-label">Format</span>
+        <div class="radio-group" id="format-group">
+          <input type="radio" id="fmt-png" name="format" value="png">
+          <label for="fmt-png" class="radio">PNG (alpha)</label>
+          <input type="radio" id="fmt-jpg" name="format" value="jpg">
+          <label for="fmt-jpg" class="radio">JPG</label>
+        </div>
+      </div>
+
+      <div class="field" id="quality-field">
+        <span class="field-label">Quality <em id="quality-value">90</em></span>
+        <input type="range" id="quality-slider" min="10" max="100" step="5" value="90">
+      </div>
+
+      <div class="field">
+        <span class="field-label">Size</span>
+        <div class="radio-group" id="size-group">
+          <input type="radio" id="size-original" name="size" value="original">
+          <label for="size-original" class="radio">Original</label>
+          <input type="radio" id="size-75" name="size" value="75">
+          <label for="size-75" class="radio">75%</label>
+          <input type="radio" id="size-50" name="size" value="50">
+          <label for="size-50" class="radio">50%</label>
+          <input type="radio" id="size-25" name="size" value="25">
+          <label for="size-25" class="radio">25%</label>
+          <input type="radio" id="size-custom" name="size" value="custom">
+          <label for="size-custom" class="radio">Custom</label>
+        </div>
+      </div>
+
+      <div class="field" id="max-dim-field">
+        <span class="field-label">Max dimensions</span>
+        <div class="max-dim-row">
+          <span class="max-dim-prefix">≤</span>
+          <input type="number" id="max-width" min="1" step="1" value="2000">
+          <span class="max-dim-sep">×</span>
+          <input type="number" id="max-height" min="1" step="1" value="2000">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="gear-btn" class="gear-btn" aria-label="Settings" title="Settings">⚙</button>
+  <footer class="version" id="version" aria-hidden="true"></footer>
+
+  <script src="./dev-reload.js"></script>
+  <script src="./settings.js"></script>
+  <script src="./export.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
